@@ -18,7 +18,7 @@
       "Bash(claude mcp list *)"
     ]
   },
-  "model": "opus",
+  "model": "fable",
   "hooks": {
     "SessionStart": [
       {
@@ -80,6 +80,14 @@
     ]
   },
   "effortLevel": "high",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "medium"
+    }
+  },
   "advisorModel": "opus",
   "tui": "fullscreen",
   "autoDreamEnabled": true,
