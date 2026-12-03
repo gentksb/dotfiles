@@ -4,9 +4,13 @@
 [[ $- != *i* ]] && return
 
 # ============================================================
-# Load common shell configuration
+# Homebrew - must be loaded early for PATH setup
 # ============================================================
-[ -f ~/.shell_common ] && source ~/.shell_common
+if [ -f "/opt/homebrew/bin/brew" ]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+elif [ -f "/usr/local/bin/brew" ]; then
+  eval "$(/usr/local/bin/brew shellenv)"
+fi
 
 # ============================================================
 # Zsh-specific options
@@ -62,18 +66,21 @@ else
 fi
 
 # ============================================================
-# Less pager (Linux only)
+# Color and aliases
 # ============================================================
-if [ "$IS_MACOS" -eq 0 ]; then
-  [ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
-fi
+export CLICOLOR=1
+export LSCOLORS=GxFxCxDxBxegedabagaced
 
-# ============================================================
-# Disable flow control (Linux only)
-# ============================================================
-if [ "$IS_MACOS" -eq 0 ]; then
-  stty stop undef
-fi
+alias ls='ls -G'
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+
+alias grep='grep --color=auto'
+alias fgrep='fgrep --color=auto'
+alias egrep='egrep --color=auto'
+
+alias restart='exec $SHELL -l'
 
 # ============================================================
 # Tool integrations
@@ -88,10 +95,8 @@ fi
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
 # uv (Python package manager)
-if [ "$IS_MACOS" -eq 1 ]; then
-  if command -v uv &> /dev/null; then
-    eval "$(uv generate-shell-completion zsh)"
-  fi
+if command -v uv &> /dev/null; then
+  eval "$(uv generate-shell-completion zsh)"
 fi
 
 # ============================================================

@@ -3,19 +3,6 @@ name: CI
 on: [push]
 
 jobs:
-  ubuntu:
-    runs-on: ubuntu-latest
-    container: ubuntu:latest
-    steps:
-      - uses: actions/checkout@v6
-      - name: Install required base package
-        run: |
-          DEBIAN_FRONTEND=noninteractive
-          apt-get update -y
-          apt-get install -y sudo
-      - name: Install dotfiles
-        run: ./install.sh
-
   macos:
     runs-on: macos-latest
     steps:
@@ -25,3 +12,5 @@ jobs:
           # Skip GUI applications in CI environment
           export CI=true
           ./install.sh
+      - name: Load zshrc
+        run: zsh -ic 'echo zshrc loaded'

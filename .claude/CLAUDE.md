@@ -67,3 +67,14 @@
 ### Node.js
 
 パッケージマネージャは原則としてpnpmを使用して、`package.json` のdevengineを明記すること。 また、依存関係を直接編集せずにコマンドで依存関係を追加・削除してください。また、`npx ...` の指定がある手順やドキュメントを参照する場合、`pnpm dlx` に置き換えて実行してください。
+
+## 実行環境
+
+Claude CodeはmacOS (Apple Silicon) で実行されています。
+
+### コンテナの利用
+
+コンテナの実行・ビルドには macOS ネイティブの `container` コマンド（[apple/container](https://github.com/apple/container)）を使用してください。Docker Desktop / OrbStack / podman はインストールしていません。
+
+- 使い方は `apple-container` スキル、または `container --help` で確認してください
+- Docker 向けの手順やドキュメントを参照する場合、`docker` を `container` に置き換えて実行し、オプション互換性は `--help` で確認してください

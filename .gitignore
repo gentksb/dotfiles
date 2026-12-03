@@ -4,20 +4,14 @@
 /**/*
 
 ### not ignore ###
-!/.devcontainer/
-!/.devcontainer/devcontainer.json
-!/.devcontainer/Dockerfile
 !/.github/
 !/.github/**
 !/.gitignore_global
 !/.gitconfig
 !/README.md
 !.gitignore
-!/.bashrc
-!/.bash_profile
 !/.zshrc
 !/.zprofile
-!/.shell_common
 !/install.sh
 !CLAUDE.md
 !/.claude/

@@ -90,7 +90,7 @@
   "advisorModel": "opus",
   "tui": "fullscreen",
   "autoDreamEnabled": true,
+  "preferredNotifChannel": "terminal_bell",
   "remoteControlAtStartup": true,
-  "agentPushNotifEnabled": true,
-  "skipAutoPermissionPrompt": true
+  "agentPushNotifEnabled": true
 }

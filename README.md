@@ -1,34 +1,28 @@
 # dotfiles
 
-takagen's dotfiles
+takagen's dotfiles for macOS (zsh).
 
 Console theme by Codespaces default.
 
 ![CI](https://github.com/gentksb/dotfiles/workflows/CI/badge.svg)
 
-## Supported Platforms
+Work environment settings for WSL2 (Ubuntu) are managed in a separate repository (dotfiles-work).
 
-- **macOS** (Apple Silicon / Intel)
-- **Linux** (Ubuntu/Debian-based distributions)
-- **WSL** (Windows Subsystem for Linux)
+## Supported Platform
+
+- **macOS** (Apple Silicon / Intel). `container` requires Apple Silicon and macOS 26 or later.
 
 ## Features
 
-### Common Tools
-
-- Git configuration
+- Homebrew package manager (auto-installed)
+- Git configuration with gh credential helper
 - direnv
 - fzf (fuzzy finder)
-- Codespaces-optimized bash prompt
-
-### macOS Specific
-
-- Homebrew package manager (auto-installed)
+- Codespaces-style zsh prompt
 - GitHub CLI (gh)
 - jq (JSON processor)
-- Bitwarden CLI
-- Claude Code CLI
 - uv (Python package manager)
+- container (Apple's native Linux container runtime)
 - GUI Applications:
   - **Productivity & Utilities**:
     - RayCast (launcher)
@@ -37,22 +31,23 @@ Console theme by Codespaces default.
   - **Development Tools**:
     - Visual Studio Code (code editor)
     - Ghostty (terminal emulator)
-    - OrbStack (container runtime)
     - UDEV Gothic NF (programming font)
+    - Google Japanese IME
   - **Browsers**:
     - Google Chrome
   - **Communication**:
     - Slack
     - Discord
+  - **Password Manager**:
+    - Bitwarden
 
 ### Development Environment
 
 - **Node.js**: Managed via pnpm
 - **Python**: Managed via uv
+- **Containers**: `container` command (no Docker)
 
 ## Installation
-
-### macOS
 
 ```bash
 git clone https://github.com/gentksb/dotfiles.git ~/dotfiles
@@ -64,73 +59,40 @@ The installation script will:
 
 1. Install Homebrew (if not already installed)
 2. Install all CLI tools and GUI applications
-3. Create symlinks for dotfiles in your home directory
-4. Backup existing dotfiles to `~/.dotbackup`
+3. Configure macOS defaults (mouse scaling, Dock autohide delay)
+4. Create symlinks for dotfiles in your home directory
+5. Backup existing dotfiles to `~/.dotbackup`
 
 After installation:
 
-- Restart your terminal or run `source ~/.bash_profile`
+- Restart your terminal or run `source ~/.zshrc`
 - Authenticate Claude Code CLI: Run `claude` and follow the OAuth authentication flow (requires Claude Pro/Max or active billing)
 - Grant necessary permissions to GUI applications (Karabiner-Elements, Rectangle)
 - Configure RayCast and other applications according to your preferences
-
-### Linux / WSL
-
-```bash
-git clone https://github.com/gentksb/dotfiles.git ~/dotfiles
-cd ~/dotfiles
-./install.sh
-```
-
-The installation script will:
-
-1. Install required packages via apt-get
-2. Install fzf from source
-3. Create symlinks for dotfiles in your home directory
-4. Backup existing dotfiles to `~/.dotbackup`
-
-After installation, restart your terminal or run `source ~/.bashrc`
-
-## Automatic Installation
-
-Dotfiles are automatically installed when:
-
-- GitHub Codespaces is created
-- VSCode remote container is created
 
 ## Configuration
 
 ### Shell
 
-- `.bashrc` - Main bash configuration (cross-platform)
-- `.bash_profile` - macOS login shell configuration
+- `.zshrc` - Main zsh configuration
+- `.zprofile` - Login shell configuration
+- `~/.zshrc.local` - Machine-specific settings (not tracked)
 
 ### Git
 
 - `.gitconfig` - Git user configuration
-- `.gitignore_global` - Global gitignore patterns
+- `.config/git/ignore` - Global gitignore patterns
 
 ## Notes
 
-### macOS
-
 - Uses system default color scheme (no custom terminal colors)
 - Homebrew is installed to `/opt/homebrew` (Apple Silicon) or `/usr/local` (Intel)
-- GUI applications and Claude Code CLI can be skipped in CI environments by setting `CI=true`
+- GUI applications and `container` are skipped in CI environments by setting `CI=true`
 - Claude Code CLI requires authentication after installation (Claude Pro/Max subscription or active billing)
-
-### Linux/WSL
-
-- Uses dircolors for terminal color customization
-- WSL-specific browser integration via wslview
 
 ## Development
 
-This repository includes:
-
-- CI/CD testing on both Ubuntu and macOS
-- DevContainer configuration for VSCode
-- Claude AI integration with Japanese language support
+This repository includes CI testing on macOS (GitHub Actions).
 
 ## License
 

@@ -1,18 +1,17 @@
 # Project Structure
 
-macOS / Linux / WSL 対応のdotfiles管理リポジトリ。`install.sh`がエントリーポイント。
+macOS (zsh) 専用の私用dotfiles管理リポジトリ。`install.sh`がエントリーポイント。仕事用のWSL2 (Ubuntu) 設定は別リポジトリ（dotfiles-work）で管理しており、このリポジトリにOS分岐は持たせない。
 
 ## ディレクトリ・ファイル構成
 
-| パス             | 説明                                                                                      |
-| ---------------- | ----------------------------------------------------------------------------------------- |
-| `install.sh`     | セットアップスクリプト。OS検出→パッケージインストール→dotfileシンボリックリンク作成を行う |
-| `Brewfile`       | macOS用Homebrewパッケージ定義（CLI/cask両方）                                             |
-| `.shell_common`  | bash/zsh共通のシェル設定（エイリアス、色設定、Homebrew初期化等）                          |
-| `.config/`       | XDG準拠アプリの設定ディレクトリ（gh, git, raycast）                                       |
-| `.devcontainer/` | VSCode DevContainer / GitHub Codespaces用の構成                                           |
-| `.github/`       | GitHub Actions CI ワークフロー定義                                                        |
-| `.claude/`       | Claude Code のプロジェクト設定（シンボリックリンク対象外）                                |
+| パス         | 説明                                                                                |
+| ------------ | ----------------------------------------------------------------------------------- |
+| `install.sh` | セットアップスクリプト。Homebrew導入→パッケージインストール→dotfileシンボリックリンク作成を行う |
+| `Brewfile`   | Homebrewパッケージ定義（CLI/cask両方）                                              |
+| `.zshrc`     | zsh設定（Homebrew初期化、プロンプト、エイリアス、ツール連携）                       |
+| `.config/`   | XDG準拠アプリの設定ディレクトリ（git, ccstatusline）                                |
+| `.github/`   | GitHub Actions CI ワークフロー定義（macOSランナーでinstall.shを実行）               |
+| `.claude/`   | Claude Code のユーザー設定（シンボリックリンク対象外）                              |
 
 ## gitignore運用
 
@@ -20,6 +19,10 @@ macOS / Linux / WSL 対応のdotfiles管理リポジトリ。`install.sh`がエ�
 
 ## 仕組み
 
-- `install.sh` はリポジトリ直下の `.??*` パターンのファイル/ディレクトリを `$HOME` にシンボリックリンクする（`.git`, `.github`, `.devcontainer`, `.claude` は除外）
-- macOSでは `Brewfile` 経由で `brew bundle` を実行、Linux/WSLでは `apt-get` + fzfソースビルド
-- CI環境（`CI=true`）ではcaskアプリのインストールをスキップ
+- `install.sh` はリポジトリ直下の `.??*` パターンのファイル/ディレクトリを `$HOME` にシンボリックリンクする（`.git`, `.github`, `.claude` は除外）
+- `Brewfile` 経由で `brew bundle` を実行する
+- CI環境（`CI=true`）ではcaskアプリと macOS 26 以降が必要な `container` のインストールをスキップ
+
+## コンテナ
+
+コンテナ操作は macOS ネイティブの `container` コマンドを使う。
