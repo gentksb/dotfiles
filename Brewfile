@@ -32,7 +32,6 @@ cask "proton-drive"
 
 # Media
 cask "mp3tag"
-cask "xld"
 cask "insta360-studio"
 cask "insta360-link-controller"
 

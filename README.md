@@ -43,7 +43,6 @@ Work environment settings for WSL2 (Ubuntu) are managed in a separate repository
     - Proton Drive
   - **Media**:
     - Mp3tag
-    - XLD
     - Insta360 Studio / Insta360 Link Controller
   - **Fitness**:
     - Zwift
