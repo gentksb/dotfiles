@@ -6,7 +6,6 @@
 ### not ignore ###
 !/.github/
 !/.github/**
-!/.gitignore_global
 !/.gitconfig
 !/README.md
 !.gitignore
@@ -31,3 +30,5 @@
 !Brewfile
 !/.config/ccstatusline/
 !/.config/ccstatusline/settings.json
+!/.config/ghostty/
+!/.config/ghostty/config.ghostty

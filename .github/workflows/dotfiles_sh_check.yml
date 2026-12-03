@@ -14,3 +14,5 @@ jobs:
           ./install.sh
       - name: Load zshrc
         run: zsh -ic 'echo zshrc loaded'
+      - name: Check pnpm and Node.js
+        run: zsh -ic 'pnpm --version && node --version'

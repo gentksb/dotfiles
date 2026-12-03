@@ -9,7 +9,7 @@ macOS (zsh) 専用の私用dotfiles管理リポジトリ。`install.sh`がエン
 | `install.sh` | セットアップスクリプト。Homebrew導入→パッケージインストール→dotfileシンボリックリンク作成を行う |
 | `Brewfile`   | Homebrewパッケージ定義（CLI/cask両方）                                              |
 | `.zshrc`     | zsh設定（Homebrew初期化、プロンプト、エイリアス、ツール連携）                       |
-| `.config/`   | XDG準拠アプリの設定ディレクトリ（git, ccstatusline）                                |
+| `.config/`   | XDG準拠アプリの設定ディレクトリ（git, ccstatusline, ghostty）                       |
 | `.github/`   | GitHub Actions CI ワークフロー定義（macOSランナーでinstall.shを実行）               |
 | `.claude/`   | Claude Code のユーザー設定（シンボリックリンク対象外）                              |
 

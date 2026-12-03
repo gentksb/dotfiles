@@ -35,11 +35,28 @@ install_packages() {
   if [ ! -f "$HOME/.bun/bin/bun" ]; then
     curl -fsSL https://bun.sh/install | bash
   fi
+
+  install_pnpm
+}
+
+install_pnpm() {
+  export PNPM_HOME="$HOME/Library/pnpm"
+  export PATH="$PNPM_HOME/bin:$PNPM_HOME:$PATH"
+
+  if ! command -v pnpm &> /dev/null; then
+    echo "Installing pnpm..."
+    curl -fsSL https://get.pnpm.io/install.sh | env PNPM_NO_MODIFY_PATH=1 sh -
+  fi
+
+  if ! command -v node &> /dev/null; then
+    pnpm runtime set node 24 --global --yes
+  fi
 }
 
 configure_macos_defaults() {
   echo "Configuring macOS defaults..."
-  defaults write com.apple.mouse.scaling -int 8
+  defaults write -g com.apple.mouse.scaling -float 1.5
+  defaults write com.apple.dock autohide -bool true
   defaults write com.apple.dock autohide-delay -int 0
   killall Dock
   echo "macOS defaults configured"
@@ -54,7 +71,7 @@ link_to_homedir() {
     basename_file=$(basename "$dotfile")
 
     case "$basename_file" in
-      .git|.github|.claude) continue ;;
+      .git|.github|.claude|.gitignore) continue ;;
     esac
 
     if [[ -L "$HOME/$basename_file" ]]; then
@@ -92,8 +109,8 @@ main() {
   if [ -z "${CI:-}" ]; then
     echo "  - GUI applications have been installed via Homebrew Cask"
     echo "  - Claude Code CLI need to installed manually (requires authentication)"
-    echo "  - You may need to grant permissions to some applications (Karabiner-Elements, Rectangle)"
-    echo "  - Consider configuring RayCast and Karabiner-Elements according to your preferences"
+    echo "  - You may need to grant permissions to some applications (MacsyZones, Alt-Tab, Shottr, Logi Options+)"
+    echo "  - Consider configuring Raycast according to your preferences"
   else
     echo "  - GUI applications and Claude Code CLI were skipped (CI environment)"
   fi
