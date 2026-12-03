@@ -15,7 +15,6 @@ cask "macsyzones"
 cask "alt-tab"
 cask "shottr"
 cask "logi-options+"
-cask "via"
 
 # Development Tools
 cask "visual-studio-code"

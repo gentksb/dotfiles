@@ -31,7 +31,7 @@ Work environment settings for WSL2 (Ubuntu) are managed in a separate repository
     - macsyzones (window manager)
     - Alt-Tab (window switcher)
     - Shottr (screenshot)
-    - Logi Options+ / VIA (input devices)
+    - Logi Options+ (input devices)
   - **Development Tools**:
     - Visual Studio Code (code editor)
     - Ghostty (terminal emulator)
