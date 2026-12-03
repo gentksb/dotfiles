@@ -18,7 +18,6 @@
       "Bash(claude mcp list *)"
     ]
   },
-  "model": "fable",
   "hooks": {
     "SessionStart": [
       {
@@ -82,7 +81,7 @@
   "effortLevel": "high",
   "modelSettings": {
     "claude-opus-5-5": {
-      "effortLevel": "high"
+      "effortLevel": "medium"
     },
     "claude-fable-5-2": {
       "effortLevel": "medium"
