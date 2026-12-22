@@ -108,6 +108,7 @@ main() {
   echo "  - Homebrew has been installed"
   if [ -z "${CI:-}" ]; then
     echo "  - GUI applications have been installed via Homebrew Cask"
+    echo "  - Sign in to 1Password, then turn on Settings > Developer > Integrate with 1Password CLI"
     echo "  - Claude Code CLI need to installed manually (requires authentication)"
     echo "  - You may need to grant permissions to some applications (MacsyZones, Alt-Tab, Shottr, Logi Options+)"
     echo "  - Consider configuring Raycast according to your preferences"

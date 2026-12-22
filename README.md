@@ -52,7 +52,8 @@ Work environment settings for WSL2 (Ubuntu) are managed in a separate repository
     - Slack
     - Discord
   - **Password Manager**:
-    - Bitwarden
+    - 1Password
+    - 1Password CLI (`op`)
 
 ### Development Environment
 
@@ -79,9 +80,19 @@ The installation script will:
 After installation:
 
 - Restart your terminal or run `source ~/.zshrc`
+- Set up 1Password (see below) before signing in to other services
 - Authenticate Claude Code CLI: Run `claude` and follow the OAuth authentication flow (requires Claude Pro/Max or active billing)
 - Grant necessary permissions to GUI applications (MacsyZones, Alt-Tab, Shottr, Logi Options+)
 - Configure RayCast and other applications according to your preferences
+
+### 1Password
+
+1. Open 1Password and sign in with the Setup Code from another device, or with the Secret Key in your Emergency Kit and your account password
+2. Turn on Touch ID in the 1Password settings
+3. Turn on **Settings > Developer > Integrate with 1Password CLI**
+4. Open a new terminal, run `op vault list`, approve the prompt, and confirm that your vaults are listed
+
+See the [1Password CLI documentation](https://developer.1password.com/docs/cli/get-started/) for details.
 
 ## Configuration
 

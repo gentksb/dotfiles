@@ -43,5 +43,6 @@ cask "slack"
 cask "discord"
 
 # Password Manager
-cask "bitwarden"
+cask "1password"
+cask "1password-cli"
 
